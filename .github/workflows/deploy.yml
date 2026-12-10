@@ -1,6 +1,6 @@
 name: 뚜둥 배포
 # tenpm-lab/tenpm-auto 의 docs/trend 를 가져와 ttudung.com 으로 올림 (키 없이, 공개 저장소에서 읽기만)
-# 깃허브 예약(schedule)이 잘 안 돌아서, 끝나면 10분 뒤 스스로 다음 차례를 부름(이어달리기)
+# 깃허브 예약(schedule)이 잘 안 돌아서, 끝나면 4분 뒤 스스로 다음 차례를 부름(이어달리기)
 on:
   schedule:
     - cron: '*/15 * * * *'
@@ -38,10 +38,10 @@ jobs:
           path: _site
       - id: d
         uses: actions/deploy-pages@v4
-      - name: 10분 뒤 다음 차례 부르기
+      - name: 4분 뒤 다음 차례 부르기
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          sleep 600
+          sleep 240
           gh workflow run deploy.yml -R ${{ github.repository }} --ref main
